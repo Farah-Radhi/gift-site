@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>اسوله</title>
+<meta name="claude:search" content="صفحة تهنئة ميلاد عربية بألوان زرقاء بين النجوم تفتح برمز. فيها ألعاب نارية وعدّاد ورسالة ونجوم ترسم قلباً.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b18;--blue:#7cc4ff;--cream:#eaf5ff;--wine:#10203f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg) radial-gradient(circle at 50% 45%,#1c4a8a66,transparent 60%) fixed;color:var(--cream);font-family:Tajawal,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+h1,h2,.r{font-family:'El Messiri',Tajawal,sans-serif;margin:0}
+section{position:relative;min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box}
+h1{font-size:clamp(2.8rem,13vw,5rem);color:var(--blue);direction:ltr}
+h2{font-size:2.2rem}
+p{margin:0;line-height:2;max-width:32ch}
+.sub{opacity:.65;font-size:.9rem}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--wine);border:1px solid #7cc4ff33;border-radius:50%}
+#pad{display:grid;grid-template-columns:repeat(3,64px);gap:12px;direction:ltr}
+#pad button{height:64px;font-size:1.4rem}
+#dots{direction:ltr;letter-spacing:6px;font-size:1.3rem;color:var(--blue)}
+#main{display:none}
+.card{background:#10203fcc;border:1px solid #7cc4ff44;border-radius:20px;padding:26px 20px;font-size:1.1rem}
+.big{width:170px;height:170px;border-radius:50%;border:2px solid var(--blue);display:flex;flex-direction:column;justify-content:center;font-size:2.6rem}
+svg{width:min(92vw,360px);overflow:visible}
+.st{cursor:pointer;fill:var(--cream);font-size:22px}.st.on{fill:var(--blue);font-size:30px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<section id="lock">
+  <h2>اكتبي الرمز</h2><div class="sub">يوم ميلادك</div>
+  <div id="dots" aria-live="polite"></div><div id="pad"></div>
+</section>
+<main id="main">
+<section><h1>31 Dec 2026</h1><h2>كل عام وانتي بخير يا اسوله</h2><div class="sub">انزلي تحت ↓</div></section>
+<section><h2>من يوم نوّرتي الدنيا</h2><div class="sub" dir="ltr">31-12-2005</div><div class="big"><span id="days"></span><small class="sub">يوم</small></div><p id="hms"></p></section>
+<section><h2>رسالتي لك</h2><div class="card"><p class="r">اسوله، كل عام وانتي بخير.<br>في يوم ميلادك، أتمنى لك سنة جديدة من عمرك خفيفة على قلبك، مليانة ضحك وإنجازات وأخبار حلوة.<br>وأتمنى كل يوم فيها يكون أحلى من اللي قبله.</p></div></section>
+<section><h2>تدرين؟</h2><div class="sub">المسي النجمة اللي تلمع</div><svg id="sky" viewBox="0 0 300 270"><polyline id="ln" fill="none" stroke="#7cc4ff" stroke-width="1.5"/></svg><p class="r" id="say"></p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let code='';
+function show(){$('dots').textContent=[...Array(8)].map((_,i)=>code[i]||'·').join('')}
+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{
+  const b=document.createElement(k===''?'span':'button');b.textContent=k;
+  if(k!=='')b.onclick=()=>{
+    code=k==='⌫'?code.slice(0,-1):(code+k).slice(0,8);show();
+    if(code.length<8)return;
+    if(code==='31122005'){$('lock').style.display='none';$('main').style.display='block';scrollTo(0,0);for(let i=0;i<5;i++)setTimeout(boom,i*500)}
+    else{$('dots').textContent='الرمز غلط، جربي مرة ثانية';code=''}
+  };
+  $('pad').append(b)});
+show();
+
+const c=$('c'),x=c.getContext('2d');let P=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+const S=[...Array(120)].map(()=>[Math.random(),Math.random(),Math.random()*6]);
+function boom(){const a=c.width*(.2+Math.random()*.6),b=c.height*(.15+Math.random()*.35);
+  for(let i=0;i<90;i++){const t=Math.random()*6.28,v=1+Math.random()*3;P.push({x:a,y:b,u:Math.cos(t)*v,v:Math.sin(t)*v,l:1})}}
+(function draw(t){x.clearRect(0,0,c.width,c.height);x.fillStyle='#eaf5ff';
+  S.forEach(s=>{x.globalAlpha=.25+.2*Math.sin((t||0)/900+s[2]);x.fillRect(s[0]*c.width,s[1]*c.height,1.5,1.5)});
+  x.fillStyle='#7cc4ff';P=P.filter(p=>p.l>0);
+  P.forEach(p=>{p.x+=p.u;p.y+=p.v;p.v+=.025;p.l-=.012;x.globalAlpha=Math.max(p.l,0);x.fillRect(p.x,p.y,2.5,2.5)});
+  requestAnimationFrame(draw)})();
+
+const born=new Date(2005,11,31);
+setInterval(()=>{const s=Math.floor((Date.now()-born)/1000);$('days').textContent=Math.floor(s/86400);
+  $('hms').textContent=`و ${Math.floor(s/3600)%24} ساعة و ${Math.floor(s/60)%60} دقيقة و ${s%60} ثانية`},1000);
+
+const pts=[[150,75],[195,35],[255,45],[285,105],[245,175],[150,255],[55,175],[15,105],[45,45],[105,35]];
+const msg=['إن يوم ميلادك مو يوم عادي','لأن الدنيا فيه زادت حلاوة','وإن ضحكتك تعدّل المزاج كله','وإن المكان بدونك ناقصه شي','وإن قلبك أبيض ينحب بسرعة','وإنك غالية أكثر مما تتوقعين','الله يحفظ لك ضحكتك','ويعطيك من الفرح لين ترضين','ويحقق لك كل شي بخاطرك','كل عام وانتي بخير يا اسوله ♥'];
+let n=0;const stars=pts.map((p,i)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','text');
+  e.setAttribute('x',p[0]);e.setAttribute('y',p[1]+8);e.setAttribute('text-anchor','middle');e.setAttribute('class','st'+(i?'':' on'));e.textContent='✦';
+  e.onclick=()=>{if(i!==n)return;$('say').textContent=msg[i];n++;
+    $('ln').setAttribute('points',pts.slice(0,n).concat(n===10?[pts[0]]:[]).join(' '));
+    if(n<10)stars[n].classList.add('on');else boom()};
+  $('sky').append(e);return e});
+
+</script>
+</body>
+</html>
